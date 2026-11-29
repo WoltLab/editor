@@ -44,6 +44,7 @@ export * as WoltlabCode from "./plugins/ckeditor5-woltlab-code/src";
 export * as WoltlabCodeBlock from "./plugins/ckeditor5-woltlab-code-block/src";
 export * as WoltlabHtmlEmbed from "./plugins/ckeditor5-woltlab-html-embed/src";
 export * as WoltlabImage from "./plugins/ckeditor5-woltlab-image/src";
+export * as WoltlabInlineWidget from "./plugins/ckeditor5-woltlab-inline-widget/src";
 export * as WoltlabMagicParagraph from "./plugins/ckeditor5-woltlab-magic-paragraph/src";
 export * as WoltlabMedia from "./plugins/ckeditor5-woltlab-media/src";
 export * as WoltlabMention from "./plugins/ckeditor5-woltlab-mention/src";
