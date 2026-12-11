@@ -240,6 +240,12 @@ export async function create(
     if (!removePlugins.includes("Link")) {
       configuration.image.toolbar!.push("|", "linkImage");
     }
+
+    // The button is only visible for media images, a separator would
+    // otherwise be left dangling at the end of the toolbar.
+    if (!removePlugins.includes("WoltlabMedia")) {
+      configuration.image.toolbar!.push("woltlabMediaEdit");
+    }
   }
 
   if (!removePlugins.includes("Table")) {

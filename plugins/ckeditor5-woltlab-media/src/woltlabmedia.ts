@@ -1,15 +1,19 @@
 /**
- * Uploads files dropped onto the editor to the media system.
+ * Uploads files dropped onto the editor to the media system and offers a
+ * button to edit media images.
  *
- * @author Alexander Ebert
- * @copyright 2001-2023 WoltLab GmbH
+ * @author Alexander Ebert, Marcel Werk
+ * @copyright 2001-2026 WoltLab GmbH
  * @license LGPL-2.1-or-later
  * @since 6.0
  */
 
 import { Plugin } from "@ckeditor/ckeditor5-core";
+import { IconPencil } from "@ckeditor/ckeditor5-icons";
 import { Image, ImageUtils } from "@ckeditor/ckeditor5-image";
+import { ButtonView } from "@ckeditor/ckeditor5-ui";
 import { WoltlabMetacode } from "../../ckeditor5-woltlab-metacode";
+import { WoltlabMediaEditCommand } from "./woltlabmediaeditcommand";
 
 export class WoltlabMedia extends Plugin {
   static get pluginName() {
@@ -22,6 +26,34 @@ export class WoltlabMedia extends Plugin {
 
   init() {
     this.#setupImageElement();
+    this.#setupEditButton();
+  }
+
+  #setupEditButton(): void {
+    const { editor } = this;
+
+    const command = new WoltlabMediaEditCommand(editor);
+    editor.commands.add("woltlabMediaEdit", command);
+
+    editor.ui.componentFactory.add("woltlabMediaEdit", (locale) => {
+      const button = new ButtonView(locale);
+      button.set({
+        icon: IconPencil,
+        label: editor.t("Edit media"),
+        tooltip: true,
+      });
+
+      // The image toolbar is shared by all images, the button is only
+      // relevant for images that have been inserted from the media system.
+      button.bind("isEnabled").to(command, "isEnabled");
+      button.bind("isVisible").to(command, "isEnabled");
+
+      this.listenTo(button, "execute", () => {
+        editor.execute("woltlabMediaEdit");
+      });
+
+      return button;
+    });
   }
 
   #setupImageElement(): void {
@@ -87,6 +119,19 @@ export class WoltlabMedia extends Plugin {
         });
       });
     });
+  }
+}
+
+export type WoltlabMediaConfig = {
+  /**
+   * Offers the button to edit media images in the image toolbar.
+   */
+  edit?: boolean;
+};
+
+declare module "@ckeditor/ckeditor5-core" {
+  interface EditorConfig {
+    woltlabMedia?: WoltlabMediaConfig;
   }
 }
 
