@@ -146,6 +146,7 @@
     --ck-color-surface-inverse: var(--ck-color-base-text);
     --ck-color-border-control: var(--ck-color-base-border);
     --ck-color-border-container: var(--ck-color-base-border);
+    --ck-color-border-accent: var(--ck-color-text-accent);
     --ck-color-divider: var(--ck-color-base-border);
 
     /* Semantic / Colors / Text */
@@ -155,6 +156,7 @@
     --ck-color-text-disabled: var(--ck-color-text-secondary);
     --ck-color-text-inverse: var(--ck-color-base-background);
     --ck-color-text-error: var(--ck-color-feedback-error);
+    --ck-color-text-accent: var(--ck-color-base-active);
 
     /* Semantic / Colors / Feedback */
     --ck-color-feedback-error: var(--ck-color-base-error);
@@ -167,7 +169,7 @@
     --ck-color-interactive-active-surface: var(--ck-color-base-hover);
     --ck-color-interactive-selected-surface: var(--ck-color-base-selected);
     --ck-color-interactive-selected-surface-hover: var(--ck-color-base-selected-hover);
-    --ck-color-interactive-selected-text: var(--ck-color-base-active);
+    --ck-color-interactive-selected-text: var(--ck-color-text-accent);
     --ck-color-interactive-primary-surface: var(--ck-color-base-action);
     --ck-color-interactive-primary-surface-hover: var(--ck-color-base-action-hover);
     --ck-color-interactive-primary-surface-disabled: var(--ck-color-base-action-disabled);
@@ -239,8 +241,11 @@
 
     /* Semantic / Width */
     --ck-width-balloon-form: min(var(--ck-width-md), 90vw);
+    --ck-width-dialog-xs: min(var(--ck-width-xs), 90vw);
+    --ck-width-dialog-sm: min(var(--ck-width-sm), 90vw);
     --ck-width-dialog: min(var(--ck-width-md), 90vw);
     --ck-width-dialog-lg: min(var(--ck-width-xl), 90vw);
+    --ck-width-dialog-xl: min(var(--ck-width-2xl), 90vw);
 
     /* Semantic / Shadow */
     --ck-shadow-surface-floating: var(--ck-drop-shadow, var(--ck-shadow-md));
@@ -311,7 +316,6 @@
     --ck-input-padding: var(--ck-spacing-control-padding-block-compact) var(--ck-spacing-medium, var(--ck-spacing-base)); /* old: extra-tiny medium = 0.096em 0.48em */
     --ck-input-font-size: var(--ck-font-size-control);
     --ck-input-border-radius: var(--ck-border-radius-control);
-    --ck-input-border: var(--ck-border-width-control) solid var(--ck-input-border-color);
     --ck-input-background-color: var(--ck-color-surface-control);
     --ck-input-border-color: var(--ck-color-border-control);
     --ck-input-error-border-color: var(--ck-color-feedback-error);
@@ -330,7 +334,6 @@
     --ck-toolbar-vertical-button-border-radius: 0;
     --ck-toolbar-background-color: var(--ck-color-surface-container);
     --ck-toolbar-border-color: var(--ck-color-border-container);
-    --ck-toolbar-border: var(--ck-border-width-surface) solid var(--ck-toolbar-border-color);
 
     /* Component / Block Toolbar */
     --ck-block-toolbar-button-size: var(--ck-font-size-normal, var(--ck-font-size-base));
@@ -344,7 +347,6 @@
     --ck-dropdown-panel-background-color: var(--ck-color-surface-container);
     --ck-dropdown-panel-border-color: var(--ck-color-border-container);
     --ck-dropdown-list-background-color: transparent;
-    --ck-dropdown-panel-border: var(--ck-border-width-surface) solid var(--ck-dropdown-panel-border-color);
 
     /* Component / List */
     --ck-list-item-min-width: 15em;
@@ -408,7 +410,6 @@
 
     /* Component / Balloon Panel */
     --ck-balloon-panel-border-radius: var(--ck-border-radius-surface);
-    --ck-balloon-panel-border: var(--ck-border-width-surface) solid var(--ck-balloon-panel-border-color);
     --ck-balloon-panel-background-color: var(--ck-color-surface-container);
     --ck-balloon-panel-border-color: var(--ck-color-border-container);
     --ck-balloon-panel-arrow-display: block;
@@ -509,7 +510,6 @@
     --ck-autocomplete-results-max-height: 200px;
     --ck-autocomplete-results-border-radius: var(--ck-border-radius-surface-attached);
     --ck-autocomplete-results-uniform-border-radius: var(--ck-border-radius-uniform);
-    --ck-autocomplete-results-border: var(--ck-border-width-surface) solid var(--ck-dropdown-panel-border-color);
     --ck-autocomplete-results-background-color: var(--ck-color-surface-container);
 
     /* Component / Responsive Form */
@@ -561,7 +561,7 @@
 }
 
 :is(.ck.ck-button, :where(a).ck.ck-button).ck-button_surface {
-    --ck-button-surface-border-color: var(--ck-color-interactive-selected-text);
+    --ck-button-surface-border-color: var(--ck-color-border-accent);
 }
 
 .ck.ck-accessibility-help-dialog .ck-accessibility-help-dialog__content {
